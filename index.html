@@ -1,0 +1,922 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS // CONTINUUM — Descarga Oficial para Windows e iPhone</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <style>
+      :root {
+        --bg: #000000;
+        --surface: #0b0d14;
+        --card: rgba(22, 24, 33, 0.72);
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #f5f5f7;
+        --muted: #9ca3af;
+        --cyan: #22d3ee;
+        --blue: #0a84ff;
+        --rose: #ff375f;
+        --emerald: #30d158;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 132, 255, 0.22), transparent 60%),
+          radial-gradient(ellipse 60% 45% at 85% 25%, rgba(34, 211, 238, 0.12), transparent 55%),
+          #000000;
+        overflow-x: hidden;
+      }
+
+      /* Floating Dynamic Island Navbar */
+      .nav-wrap {
+        position: fixed;
+        top: 18px;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+        padding: 0 16px;
+        pointer-events: none;
+      }
+
+      .island-nav {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 12px 10px 18px;
+        border-radius: 999px;
+        background: rgba(18, 18, 22, 0.78);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .nav-links a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      .nav-cta {
+        background: #fff;
+        color: #000;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 999px;
+        transition: transform 0.2s, opacity 0.2s;
+      }
+
+      .nav-cta:hover {
+        transform: scale(1.04);
+      }
+
+      /* Container */
+      .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Hero */
+      .hero {
+        padding-top: 128px;
+        padding-bottom: 84px;
+        text-align: center;
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 12px;
+        color: #d1d5db;
+        margin-bottom: 24px;
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--emerald);
+        box-shadow: 0 0 10px var(--emerald);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.6rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.04;
+        max-width: 860px;
+        margin: 0 auto 22px;
+        background: linear-gradient(180deg, #ffffff 35%, #94a3b8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: clamp(1.05rem, 2vw, 1.3rem);
+        color: var(--muted);
+        max-width: 640px;
+        margin: 0 auto 36px;
+        line-height: 1.5;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 64px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 28px;
+        border-radius: 999px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(10, 132, 255, 0.35);
+        transition: transform 0.2s, filter 0.2s;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 28px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.14);
+        transform: translateY(-2px);
+      }
+
+      /* Interactive Titanium iPhone Mockup */
+      .iphone-stage {
+        display: flex;
+        justify-content: center;
+        perspective: 1200px;
+      }
+
+      .iphone-chassis {
+        width: 332px;
+        height: 678px;
+        border-radius: 54px;
+        padding: 12px;
+        background: linear-gradient(145deg, #4b5563 0%, #1f2937 40%, #111827 75%, #374151 100%);
+        box-shadow:
+          0 45px 95px rgba(0, 0, 0, 0.85),
+          0 0 80px rgba(10, 132, 255, 0.18),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+        position: relative;
+      }
+
+      .iphone-screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 43px;
+        background: radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.18), transparent 45%), #020617;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .dynamic-island {
+        width: 110px;
+        height: 30px;
+        background: #000;
+        border-radius: 999px;
+        margin: 12px auto 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+
+      .di-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--emerald);
+      }
+
+      .di-cam {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #1d4ed8 20%, #090d16 70%);
+      }
+
+      .phone-app-header {
+        padding: 6px 18px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .phone-app-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #fff;
+      }
+
+      .phone-app-title span {
+        color: var(--cyan);
+      }
+
+      .phone-status {
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(48, 209, 88, 0.16);
+        color: var(--emerald);
+        font-weight: 600;
+      }
+
+      .phone-body {
+        flex: 1;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .phone-card {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(34, 211, 238, 0.22);
+        border-radius: 20px;
+        padding: 14px;
+      }
+
+      .phone-card-title {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .trackpad-demo {
+        height: 170px;
+        border-radius: 16px;
+        background:
+          radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.16), transparent 65%),
+          #030712;
+        border: 1px dashed rgba(34, 211, 238, 0.35);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        cursor: crosshair;
+      }
+
+      .cursor-glow {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 20px var(--cyan);
+        position: absolute;
+        pointer-events: none;
+        transition: transform 0.06s linear;
+      }
+
+      .phone-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stat-box {
+        background: rgba(2, 6, 23, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 10px;
+      }
+
+      .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .stat-lbl {
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .phone-dock {
+        padding: 10px 12px 18px;
+        background: rgba(2, 6, 23, 0.94);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .dock-btn {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-size: 10px;
+        padding: 7px 4px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+
+      .dock-btn.active {
+        background: rgba(34, 211, 238, 0.16);
+        color: var(--cyan);
+      }
+
+      .home-bar {
+        width: 112px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        position: absolute;
+        bottom: 7px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Section Headings */
+      .section {
+        padding: 84px 0;
+      }
+
+      .section-head {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 12px;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      /* Apple Bento Grid */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 18px;
+      }
+
+      .bento-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 28px;
+        backdrop-filter: blur(20px);
+        transition: transform 0.25s, border-color 0.25s;
+      }
+
+      .bento-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(34, 211, 238, 0.45);
+      }
+
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      .span-4 { grid-column: span 4; }
+      .span-6 { grid-column: span 6; }
+
+      .bento-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--cyan);
+        background: rgba(34, 211, 238, 0.12);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+
+      .bento-card h3 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+
+      .bento-card p {
+        font-size: 0.95rem;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      /* Steps */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(10, 132, 255, 0.18);
+        border: 1px solid rgba(10, 132, 255, 0.5);
+        color: #60a5fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      /* Download Section */
+      .download-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .dl-card {
+        background: linear-gradient(160deg, rgba(24, 28, 40, 0.9), rgba(9, 11, 18, 0.95));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 30px;
+        padding: 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .dl-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 34px 0;
+        text-align: center;
+        color: #6b7280;
+        font-size: 13px;
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(16px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-box {
+        background: #11131b;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 28px;
+        max-width: 480px;
+        width: 100%;
+        padding: 28px;
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: #fff;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+        .steps-grid, .download-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Dynamic Island Floating Navbar -->
+    <div class="nav-wrap">
+      <nav class="island-nav">
+        <a href="#" class="brand">
+          <img src="./icon.png" alt="NEXUS Icon" />
+          <span>NEXUS // CONTINUUM</span>
+        </a>
+        <div class="nav-links">
+          <a href="#funciones">Funciones</a>
+          <a href="#conectar">Cómo Conectar</a>
+          <a href="#descargar">Descargar</a>
+        </div>
+        <a href="#descargar" class="nav-cta">Descargar Gratis</a>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="pill-badge">
+        <span class="pill-dot"></span>
+        <span>Versión 1.0.0 Disponible • 100% Gratis • Windows &amp; iPhone</span>
+      </div>
+
+      <h1>Tu PC Windows y tu iPhone. Por fin en un mismo universo.</h1>
+      <p>
+        Controla tu computadora desde tu iPhone con pantalla en vivo, Air-Mouse giroscópico,
+        AirDrop local sin nube y explorador remoto de archivos. Todo por Wi-Fi o 4G/5G.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/invitochris/nexus-continuum/releases/download/v1.0.0/NEXUS-CONTINUUM-1.0.0.exe" download="NEXUS-CONTINUUM-1.0.0.exe" class="btn-primary">
+          ⬇ Descargar para Windows (.exe)
+        </a>
+        <button onclick="openIosModal()" class="btn-secondary">
+           Obtener para iPhone (iOS)
+        </button>
+      </div>
+
+      <!-- Interactive Titanium iPhone Mockup -->
+      <div class="iphone-stage">
+        <div class="iphone-chassis">
+          <div class="iphone-screen">
+            <div class="dynamic-island">
+              <div class="di-dot"></div>
+              <div class="di-cam"></div>
+            </div>
+
+            <div class="phone-app-header">
+              <div class="phone-app-title">NEXUS <span>//</span> CONTINUUM</div>
+              <div class="phone-status">iOS ENLAZADO</div>
+            </div>
+
+            <div class="phone-body" id="phoneBody">
+              <!-- Dynamic preview updated by JS -->
+            </div>
+
+            <div class="phone-dock">
+              <button class="dock-btn active" onclick="setPhoneTab('trackpad', this)">Control</button>
+              <button class="dock-btn" onclick="setPhoneTab('screen', this)">Pantalla</button>
+              <button class="dock-btn" onclick="setPhoneTab('airdrop', this)">AirDrop</button>
+              <button class="dock-btn" onclick="setPhoneTab('vip', this)">VIP</button>
+            </div>
+            <div class="home-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Features -->
+    <section id="funciones" class="section container">
+      <div class="section-head">
+        <h2>Diseñado como si fuera nativo de Apple.</h2>
+        <p>Todo lo que el ecosistema cerrado no te daba entre Windows e iPhone, en una sola app.</p>
+      </div>
+
+      <div class="bento">
+        <div class="bento-card span-7">
+          <span class="bento-tag">ESPEJO TÁCTIL EN VIVO</span>
+          <h3>Ve la pantalla de tu PC en tu iPhone. Toca para hacer clic.</h3>
+          <p>
+            Transmite el escritorio de Windows en tiempo real a pantalla completa y controla cualquier ventana o programa tocando directamente sobre la imagen desde tu cama o sofá.
+          </p>
+        </div>
+
+        <div class="bento-card span-5">
+          <span class="bento-tag">GIROSCOPIO 3D</span>
+          <h3>Air-Mouse Espacial</h3>
+          <p>
+            Inclina tu iPhone en el aire para mover el cursor de Windows como un puntero láser futurista, o usa el trackpad táctil de precisión.
+          </p>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="bento-tag">AIRDROP CUÁNTICO</span>
+          <h3>Archivos y Cámara → PC</h3>
+          <p>
+            Envía fotos, PDFs y documentos entre iPhone y Windows sin nube ni cables. Toma una foto y aparece al instante en tu PC.
+          </p>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="bento-tag">ARCHIVOS REMOTOS</span>
+          <h3>Explora tu PC desde el móvil</h3>
+          <p>
+            Accede a Escritorio, Descargas o Documentos de Windows y descarga cualquier archivo directo a tu iPhone con un toque.
+          </p>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="bento-tag">CYBER-DECK &amp; WASD</span>
+          <h3>Multimedia, Voz y Juegos</h3>
+          <p>
+            Controla música, diapositivas, inyecta texto dictado por voz, haz hablar a tu PC o usa el Gamepad WASD de baja latencia.
+          </p>
+        </div>
+
+        <div class="bento-card span-6">
+          <span class="bento-tag">SUITE VIP GRATIS</span>
+          <h3>Modo Pánico, Turbo RAM y Brillo</h3>
+          <p>
+            Minimiza todo y silencia el PC en 1 toque, libera memoria RAM, evita que el PC se suspenda o ajusta el brillo del monitor. Mira 1 anuncio para desbloquear VIP por 1 hora gratis.
+          </p>
+        </div>
+
+        <div class="bento-card span-6">
+          <span class="bento-tag">100% PRIVADO</span>
+          <h3>Sin cuentas. Sin nube.</h3>
+          <p>
+            El servidor corre automáticamente dentro de tu propio Windows al abrir la app. Tus datos viajan directo entre tu PC y tu iPhone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Connect -->
+    <section id="conectar" class="section container">
+      <div class="section-head">
+        <h2>Conecta en 10 segundos.</h2>
+        <p>Sin configuraciones técnicas ni comandos de terminal.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="bento-card">
+          <div class="step-num">1</div>
+          <h3>Abre NEXUS en Windows</h3>
+          <p>Descarga e inicia el ejecutable. El puente espacial arranca automáticamente en segundo plano.</p>
+        </div>
+        <div class="bento-card">
+          <div class="step-num">2</div>
+          <h3>Escanea el Código QR</h3>
+          <p>Pulsa “Conectar iPhone” y apunta la cámara de tu iPhone. Funciona por Wi-Fi local o Túnel 4G/5G.</p>
+        </div>
+        <div class="bento-card">
+          <div class="step-num">3</div>
+          <h3>Control Total</h3>
+          <p>Guárdala en tu pantalla de inicio de iPhone o usa la app iOS para reconectarte con un toque.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Center -->
+    <section id="descargar" class="section container">
+      <div class="section-head">
+        <h2>Descarga NEXUS // CONTINUUM</h2>
+        <p>Gratuita para siempre con anuncios y pase VIP por recompensa.</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="dl-card">
+          <div>
+            <span class="bento-tag">ESCRITORIO WINDOWS</span>
+            <h3>NEXUS CONTINUUM para Windows</h3>
+            <p class="dl-meta">
+              Versión 1.0.0 Portable • Windows 10 / 11 (64-bit) • Servidor automático + System Tray
+            </p>
+          </div>
+          <a href="https://github.com/invitochris/nexus-continuum/releases/download/v1.0.0/NEXUS-CONTINUUM-1.0.0.exe" download="NEXUS-CONTINUUM-1.0.0.exe" class="btn-primary" style="justify-content:center;">
+            ⬇ Descargar .EXE Gratis
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="bento-tag" style="color:#ff375f;background:rgba(255,55,95,0.14);">IPHONE / IPAD</span>
+            <h3>NEXUS CONTINUUM para iOS</h3>
+            <p class="dl-meta">
+              iOS 16+ • Instalación instantánea por QR (PWA Safari) o Compilación Nativa Xcode
+            </p>
+          </div>
+          <button onclick="openIosModal()" class="btn-secondary" style="justify-content:center;">
+             Cómo instalar en iPhone
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        NEXUS // CONTINUUM v1.0.0 — Puente Espacial Windows ↔ iPhone • Privacidad Local-First
+      </div>
+    </footer>
+
+    <!-- iOS Install Guide Modal -->
+    <div id="iosModal" class="modal-backdrop" onclick="if(event.target===this) closeIosModal()">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeIosModal()">✕</button>
+        <span class="bento-tag" style="color:#ff375f;background:rgba(255,55,95,0.14);">GUÍA RÁPIDA IPHONE</span>
+        <h3 style="font-size:1.35rem;margin-bottom:12px;">Instala NEXUS en tu iPhone</h3>
+        <ol style="padding-left:18px;color:#cbd5e1;font-size:14px;line-height:1.7;display:grid;gap:8px;">
+          <li>Abre <strong>NEXUS CONTINUUM 1.0.0.exe</strong> en tu PC Windows.</li>
+          <li>Pulsa el botón <strong>Conectar iPhone</strong> en la parte superior derecha.</li>
+          <li>Escanea el <strong>código QR</strong> con la cámara de tu iPhone para abrirla en Safari.</li>
+          <li>En Safari, toca el botón <strong>Compartir</strong> y elige <strong>“Añadir a pantalla de inicio”</strong> para tener el icono de la app en tu iPhone.</li>
+        </ol>
+        <div style="margin-top:20px;">
+          <button onclick="closeIosModal()" class="btn-primary" style="width:100%;justify-content:center;">Entendido</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const phoneBody = document.getElementById('phoneBody');
+
+      const views = {
+        trackpad: `
+          <div class="phone-card">
+            <div class="phone-card-title">TRACKPAD HOLOGRÁFICO &amp; GIRO</div>
+            <div class="trackpad-demo" id="demoPad" onmousemove="moveDemoCursor(event)">
+              <div class="cursor-glow" id="demoCursor"></div>
+              <span style="font-size:11px;color:#67e8f9;font-weight:600;">Mueve el cursor aquí</span>
+              <span style="font-size:10px;color:#64748b;margin-top:4px;">Air-Mouse Giroscópico listo</span>
+            </div>
+          </div>
+          <div class="phone-stats">
+            <div class="stat-box">
+              <div class="stat-num" style="color:#22d3ee;">18%</div>
+              <div class="stat-lbl">CPU Windows</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" style="color:#ff375f;">42%</div>
+              <div class="stat-lbl">RAM en uso</div>
+            </div>
+          </div>
+        `,
+        screen: `
+          <div class="phone-card">
+            <div class="phone-card-title">ESPEJO TÁCTIL EN VIVO</div>
+            <div style="height:175px;border-radius:14px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(34,211,238,0.35);padding:12px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;gap:6px;">
+                <span style="width:8px;height:8px;border-radius:50%;background:#ff375f;"></span>
+                <span style="width:8px;height:8px;border-radius:50%;background:#facc15;"></span>
+                <span style="width:8px;height:8px;border-radius:50%;background:#30d158;"></span>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:12px;font-weight:700;color:#fff;">Escritorio Windows 11</div>
+                <div style="font-size:10px;color:#22d3ee;margin-top:4px;">Pantalla Completa • Toca para clic</div>
+              </div>
+              <div style="height:14px;background:rgba(255,255,255,0.08);border-radius:6px;"></div>
+            </div>
+          </div>
+        `,
+        airdrop: `
+          <div class="phone-card">
+            <div class="phone-card-title">AIRDROP CUÁNTICO &amp; CÁMARA</div>
+            <div style="display:grid;gap:8px;font-size:11px;color:#cbd5e1;">
+              <div style="padding:10px;border-radius:12px;background:#020617;border:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;">
+                <span>📸 Foto_Factura.jpg</span><span style="color:#30d158;">Enviado → PC</span>
+              </div>
+              <div style="padding:10px;border-radius:12px;background:#020617;border:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;">
+                <span>📄 Proyecto_Final.pdf</span><span style="color:#22d3ee;">PC → iPhone</span>
+              </div>
+              <div style="padding:10px;border-radius:12px;background:#020617;border:1px solid rgba(255,255,255,0.08);">
+                📋 Portapapeles sincronizado al instante
+              </div>
+            </div>
+          </div>
+        `,
+        vip: `
+          <div class="phone-card" style="border-color:rgba(251,191,36,0.4);">
+            <div class="phone-card-title" style="color:#fbbf24;">SUITE VIP // 1 ANUNCIO = 1H</div>
+            <div style="display:grid;gap:8px;font-size:11px;color:#f1f5f9;">
+              <div style="padding:9px 11px;border-radius:12px;background:#020617;">🛡 Modo Pánico / Privacidad</div>
+              <div style="padding:9px 11px;border-radius:12px;background:#020617;">🚀 Turbo Boost RAM</div>
+              <div style="padding:9px 11px;border-radius:12px;background:#020617;">☕ Modo Cafeína (No Suspender)</div>
+              <div style="padding:9px 11px;border-radius:12px;background:#020617;">☀ Control de Brillo del PC</div>
+            </div>
+          </div>
+        `
+      };
+
+      function setPhoneTab(tab, btn) {
+        phoneBody.innerHTML = views[tab];
+        document.querySelectorAll('.dock-btn').forEach((b) => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+      }
+
+      function moveDemoCursor(e) {
+        const pad = document.getElementById('demoPad');
+        const cur = document.getElementById('demoCursor');
+        if (!pad || !cur) return;
+        const rect = pad.getBoundingClientRect();
+        const x = Math.max(10, Math.min(rect.width - 10, e.clientX - rect.left));
+        const y = Math.max(10, Math.min(rect.height - 10, e.clientY - rect.top));
+        cur.style.left = x - 9 + 'px';
+        cur.style.top = y - 9 + 'px';
+      }
+
+      function openIosModal() {
+        document.getElementById('iosModal').classList.add('open');
+      }
+
+      function closeIosModal() {
+        document.getElementById('iosModal').classList.remove('open');
+      }
+
+      setPhoneTab('trackpad', document.querySelector('.dock-btn'));
+    </script>
+  </body>
+</html>
+
